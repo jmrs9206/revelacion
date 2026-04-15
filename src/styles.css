@@ -41,6 +41,29 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
 .bg-blob-blue  { width: 300px; height: 300px; background: var(--blue);  top: -60px; right: -70px; }
 .bg-blob-pink  { width: 260px; height: 260px; background: var(--pink);  bottom: 60px; left: -60px; }
 
+/* ══ ENVELOPE OVERLAY ══════════════════════════════════════ */
+.envelope-overlay {
+  position: fixed; inset: 0; z-index: 99999;
+  background: radial-gradient(circle at center, var(--surface) 0%, rgba(220, 205, 185, 0.4) 100%), var(--surface);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.envelope-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  color: var(--brown);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 400;
+  text-align: center;
+}
+.envelope-line {
+  margin-top: 1.2rem;
+  width: 45px;
+  height: 1px;
+  background: var(--gold);
+}
+
 /* ══ BEARS STAGE ════════════════════════════════════════ */
 .bears-stage {
   height: clamp(140px, 24dvh, 210px);

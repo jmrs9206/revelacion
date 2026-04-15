@@ -310,12 +310,40 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <AnimatePresence>
+        {!started && (
+          <motion.div 
+            className="envelope-overlay" 
+            exit={{ opacity: 0 }} 
+            transition={{ duration: 1.5, ease: "easeInOut" }}
+            onClick={() => {
+              Howler.ctx?.resume();
+              setStarted(true);
+            }}
+          >
+            <motion.p
+              className="envelope-text"
+              animate={{ opacity: [0.6, 1, 0.6] }}
+              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+            >
+              Recibir invitación
+            </motion.p>
+            <motion.div 
+              className="envelope-line"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Atmospheric blobs */}
       <div className="bg-blob bg-blob-blue" />
       <div className="bg-blob bg-blob-pink" />
 
       <AnimatePresence>
-        {phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
+        {started && phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
       </AnimatePresence>
 
       {/* Bears stage */}
