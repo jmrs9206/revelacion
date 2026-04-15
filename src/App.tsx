@@ -232,6 +232,7 @@ const Countdown: React.FC = () => {
    APP
 ───────────────────────────────────────────────────────────── */
 export default function App() {
+  const [started, setStarted] = useState(false);
   const [phase, setPhase] = useState<'clouds' | 'revealed'>('clouds');
   const [bearDone, setBearDone] = useState(false);
   const [counts, setCounts] = useState<VoteCounts>({ boy: 0, girl: 0 });
@@ -247,7 +248,7 @@ export default function App() {
       src: ['/audio/music.mp3'],
       loop: true,
       volume: 0,
-      html5: true,
+      html5: true, // Use HTML5 audio to prevent waiting for big files
     });
     revealRef.current = new Howl({
       src: ['/audio/reveal-track.mp3'],
@@ -264,16 +265,14 @@ export default function App() {
     };
   }, []);
 
-  // Both tracks start after bears land
+  // Both tracks start after bears land, but only if user 'started' the experience!
   useEffect(() => {
-    if (!bearDone) return;
-    // Background music — loops forever
+    if (!bearDone || !started) return;
     musicRef.current?.play();
     musicRef.current?.fade(0, 0.45, 3500);
-    // Reveal track — plays once, fades in gently
     revealRef.current?.play();
     revealRef.current?.fade(0, 0.65, 2000);
-  }, [bearDone]);
+  }, [bearDone, started]);
 
   const handleVote = async (t: 'boy' | 'girl') => {
     if (justVotedNow) return;
@@ -295,12 +294,34 @@ export default function App() {
 
   return (
     <div className="app-root">
+      <AnimatePresence>
+        {!started && (
+          <motion.div 
+            className="start-overlay" 
+            exit={{ opacity: 0 }} 
+            transition={{ duration: 1 }}
+            onClick={() => {
+              // We trigger a silent play here to unlock audio context on iOS/Android
+              Howler.ctx?.resume();
+              setStarted(true);
+            }}
+          >
+            <motion.p
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
+            >
+              Toca para abrir la invitación
+            </motion.p>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Atmospheric blobs */}
       <div className="bg-blob bg-blob-blue" />
       <div className="bg-blob bg-blob-pink" />
 
       <AnimatePresence>
-        {phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
+        {started && phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
       </AnimatePresence>
 
       {/* Bears stage */}
