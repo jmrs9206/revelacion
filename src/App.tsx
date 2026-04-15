@@ -10,66 +10,6 @@ const AUDIO_SOURCE = "/audio/music.mp3";
 const TARGET_DATE = new Date("2026-04-19T17:00:00").getTime();
 
 /* ─────────────────────────────────────────────────────────────
-   CLOUD FADE INTRO — pure canvas fade-out
-───────────────────────────────────────────────────────────── */
-const CloudIntro: React.FC<{ onDone: () => void }> = ({ onDone }) => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const doneRef = useRef(false);
-
-  useEffect(() => {
-    const canvas = canvasRef.current!;
-    const ctx = canvas.getContext('2d')!;
-    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
-    resize();
-    window.addEventListener('resize', resize);
-
-    const puffs = Array.from({ length: 28 }, () => ({
-      x: Math.random() * window.innerWidth,
-      y: Math.random() * window.innerHeight,
-      r: 300 + Math.random() * 420,
-      dx: (Math.random() - 0.5) * 0.25,
-      dy: (Math.random() - 0.5) * 0.1,
-      alpha: 0.92 + Math.random() * 0.08,
-    }));
-
-    let raf: number;
-    let globalAlpha = 1;
-    let fading = false;
-
-    const draw = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      if (fading) globalAlpha = Math.max(0, globalAlpha - 0.016);
-
-      puffs.forEach(p => {
-        if (!fading) { p.x += p.dx; p.y += p.dy; }
-        const a = p.alpha * globalAlpha;
-        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
-        g.addColorStop(0, `rgba(255,255,255,${a})`);
-        g.addColorStop(0.45, `rgba(249,247,245,${a * 0.5})`);
-        g.addColorStop(1, `rgba(255,255,255,0)`);
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
-      });
-
-      if (fading && globalAlpha <= 0) {
-        if (!doneRef.current) { doneRef.current = true; onDone(); }
-        return;
-      }
-      raf = requestAnimationFrame(draw);
-    };
-    draw();
-    const t = setTimeout(() => { fading = true; }, 2000);
-    return () => { cancelAnimationFrame(raf); clearTimeout(t); window.removeEventListener('resize', resize); };
-  }, [onDone]);
-
-  return (
-    <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: '#fbf9f5', pointerEvents: 'none' }}>
-      <canvas ref={canvasRef} style={{ width: '100%', height: '100%' }} />
-    </div>
-  );
-};
-
-/* ─────────────────────────────────────────────────────────────
    ROBUST WATERCOLOR BEARS
 ───────────────────────────────────────────────────────────── */
 const BearIllustration: React.FC<{ palette: 'blue' | 'pink' }> = ({ palette }) => {
@@ -353,13 +293,9 @@ export default function App() {
       <div className="bg-blob bg-blob-blue" />
       <div className="bg-blob bg-blob-pink" />
 
-      <AnimatePresence>
-        {started && phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
-      </AnimatePresence>
-
       {/* Bears stage */}
       <div className="bears-stage">
-        <BearHero visible={phase === 'revealed'} onLanded={() => setBearDone(true)} />
+        <BearHero visible={started} onLanded={() => setBearDone(true)} />
       </div>
 
       {/* Invitation card */}
