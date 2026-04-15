@@ -314,26 +314,26 @@ export default function App() {
         {!started && (
           <motion.div 
             className="envelope-overlay" 
-            exit={{ opacity: 0 }} 
-            transition={{ duration: 1.5, ease: "easeInOut" }}
-            onClick={() => {
-              Howler.ctx?.resume();
-              setStarted(true);
-            }}
+            exit={{ opacity: 0, scale: 1.05 }} 
+            transition={{ duration: 1.2, ease: "easeInOut" }}
           >
-            <motion.p
-              className="envelope-text"
-              animate={{ opacity: [0.6, 1, 0.6] }}
-              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
-            >
-              Recibir invitación
-            </motion.p>
             <motion.div 
-              className="envelope-line"
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ duration: 1.5, delay: 0.5, ease: "easeOut" }}
-            />
+              className="vintage-envelope"
+              onClick={() => {
+                Howler.ctx?.resume();
+                setStarted(true);
+              }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              animate={{ y: [0, -6, 0] }}
+              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
+            >
+              <div className="env-back" />
+              <div className="env-front" />
+              <div className="env-flap" />
+              <div className="env-seal">P</div>
+              <p className="env-text">Abrir invitación</p>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
