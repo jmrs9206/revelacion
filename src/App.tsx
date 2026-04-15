@@ -84,7 +84,7 @@ const BearIllustration: React.FC<{ palette: 'blue' | 'pink' }> = ({ palette }) =
   const bal3   = isBlue ? '#b8d4f0' : '#f4b8c4';
 
   return (
-    <svg width="100" height="220" viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+    <svg style={{ height: '100%', width: 'auto', maxHeight: '220px' }} viewBox="0 0 100 220" fill="none" xmlns="http://www.w3.org/2000/svg" overflow="visible">
       <defs>
         <radialGradient id={`body-${palette}`} cx="40%" cy="38%" r="62%">
           <stop offset="0%" stopColor={belly} />
