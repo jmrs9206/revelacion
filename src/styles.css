@@ -312,14 +312,20 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
 }
 .btn-location:active { transform: scale(0.96); box-shadow: 0 3px 10px rgba(197,160,89,0.2); }
 
-/* ── Responsive micro adjustments ── */
+/* ── Responsive micro adjustments (375x667 optimization) ── */
 @media (max-height: 740px) {
   .inv-msg { display: none; }
-  .bears-stage { height: clamp(160px, 26dvh, 220px); }
+  .bears-stage { height: clamp(130px, 20dvh, 160px); }
+  .card-inner-frame { padding: 0.6rem 1rem; gap: 0.4rem; }
+  .title-reveal { font-size: clamp(1.4rem, 6vw, 1.8rem); margin-top: 0; }
+  .event-row { gap: 0.8rem; }
+  .vote-btn { padding: 0.4rem; }
+  .btn-location { padding: 0.45rem 1.5rem; margin-top: 0.2rem; }
 }
 
 @media (max-height: 640px) {
-  .bears-stage { height: 140px; }
-  .event-row   { gap: 0.6rem; }
+  .bears-stage { height: 120px; }
   .ornament-rule { display: none; }
+  .cd-num { font-size: 1.1rem; }
+  .v-emoji { font-size: 1.1rem; }
 }
