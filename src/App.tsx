@@ -6,7 +6,7 @@ import { VotingService, type VoteCounts } from './services/voting';
 import './styles.css';
 
 const MAPS_URL = "https://maps.app.goo.gl/iWFfSa1Pv8iKFs8y7";
-const AUDIO_SOURCE = "/audio/reveal-track.mp3";
+const AUDIO_SOURCE = "/audio/music.mp3";
 const TARGET_DATE = new Date("2026-04-19T17:00:00").getTime();
 
 /* ─────────────────────────────────────────────────────────────
@@ -237,21 +237,42 @@ export default function App() {
   const [counts, setCounts] = useState<VoteCounts>({ boy: 0, girl: 0 });
   // justVotedNow: only true if user clicked in THIS session
   const [justVotedNow, setJustVotedNow] = useState<'boy' | 'girl' | null>(null);
-  const audioRef = useRef<Howl | null>(null);
+  // music.mp3  → background loop
+  const musicRef  = useRef<Howl | null>(null);
+  // reveal-track.mp3 → plays once, no loop
+  const revealRef = useRef<Howl | null>(null);
 
   useEffect(() => {
-    // no loop — plays once
-    audioRef.current = new Howl({ src: [AUDIO_SOURCE], loop: false, volume: 0, html5: true });
+    musicRef.current = new Howl({
+      src: ['/audio/music.mp3'],
+      loop: true,
+      volume: 0,
+      html5: true,
+    });
+    revealRef.current = new Howl({
+      src: ['/audio/reveal-track.mp3'],
+      loop: false,
+      volume: 0,
+      html5: true,
+    });
     VotingService.getCounts().then(setCounts);
     const sub = VotingService.subscribeToChanges(setCounts);
-    return () => { sub.unsubscribe(); audioRef.current?.stop(); };
+    return () => {
+      sub.unsubscribe();
+      musicRef.current?.stop();
+      revealRef.current?.stop();
+    };
   }, []);
 
+  // Both tracks start after bears land
   useEffect(() => {
-    if (bearDone && audioRef.current) {
-      audioRef.current.play();
-      audioRef.current.fade(0, 0.5, 3000);
-    }
+    if (!bearDone) return;
+    // Background music — loops forever
+    musicRef.current?.play();
+    musicRef.current?.fade(0, 0.45, 3500);
+    // Reveal track — plays once, fades in gently
+    revealRef.current?.play();
+    revealRef.current?.fade(0, 0.65, 2000);
   }, [bearDone]);
 
   const handleVote = async (t: 'boy' | 'girl') => {

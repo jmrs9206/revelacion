@@ -97,7 +97,7 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
 
 /* ── Corner ornaments ── */
 .corner {
-  position: absolute; font-size: 0.55rem; color: var(--gold); opacity: 0.55; z-index: 2;
+  position: absolute; font-size: 0.75rem; color: var(--gold); opacity: 0.5; z-index: 2;
 }
 .c-tl { top: 16px;  left: 18px;   }
 .c-tr { top: 16px;  right: 18px;  }
@@ -122,13 +122,13 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
   display: flex; align-items: center; gap: 0.5rem; width: 80%;
 }
 .orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-.orn-diamond { font-size: 0.35rem; color: var(--gold); opacity: 0.7; }
+.orn-diamond { font-size: 0.5rem; color: var(--gold); opacity: 0.7; }
 
 /* Invitation message */
 .inv-msg {
   font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: clamp(0.75rem, 2.5vw, 0.9rem);
-  line-height: 1.5; text-align: center; color: var(--on-dim);
+  font-size: clamp(0.88rem, 2.8vw, 1rem);
+  line-height: 1.55; text-align: center; color: var(--on-dim);
   max-width: 32ch;
 }
 
@@ -139,14 +139,15 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
 }
 .ev-col { display: flex; flex-direction: column; align-items: center; gap: 0.1rem; }
 .ev-label {
-  font-size: 0.42rem; letter-spacing: 0.28em; text-transform: uppercase;
-  color: var(--on-dim); opacity: 0.5; margin-bottom: 0.1rem;
+  font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--on-dim); opacity: 0.65; margin-bottom: 0.1rem;
+  font-weight: 500;
 }
-.ev-date { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(0.9rem, 3vw, 1.1rem); color: var(--brown); }
-.ev-time { font-size: 0.75rem; font-weight: 300; color: var(--on-dim); opacity: 0.7; }
+.ev-date { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: clamp(1rem, 3.2vw, 1.15rem); color: var(--brown); }
+.ev-time { font-size: 0.85rem; font-weight: 400; color: var(--on-dim); opacity: 0.75; }
 .ev-sep  { width: 1px; height: 46px; background: linear-gradient(to bottom, transparent, rgba(197,160,89,0.28), transparent); margin-top: 1rem; flex-shrink: 0; }
 
-.parent { font-family: 'Dancing Script', cursive; font-size: clamp(1.05rem, 3.8vw, 1.35rem); line-height: 1.15; }
+.parent { font-family: 'Dancing Script', cursive; font-size: clamp(1.15rem, 3.8vw, 1.4rem); line-height: 1.2; }
 .pink { color: var(--pink-dk); }
 .blue { color: var(--blue-dk); }
 
@@ -157,16 +158,16 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
   background: rgba(245,243,239,0.9);
   border: 1px solid rgba(197,160,89,0.15);
   border-radius: 14px;
-  padding: clamp(0.3rem, 1dvh, 0.55rem) clamp(0.5rem, 2vw, 0.8rem);
-  min-width: clamp(44px, 12vw, 56px);
+  padding: clamp(0.4rem, 1dvh, 0.6rem) clamp(0.6rem, 2vw, 0.85rem);
+  min-width: clamp(50px, 13vw, 60px);
 }
-.cd-num { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1rem, 3.5vw, 1.4rem); color: var(--brown); line-height: 1; }
-.cd-lbl { font-size: 0.38rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--on-dim); opacity: 0.5; margin-top: 1px; }
+.cd-num { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.15rem, 3.8vw, 1.5rem); color: var(--brown); line-height: 1; }
+.cd-lbl { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--on-dim); opacity: 0.65; margin-top: 2px; font-weight: 500; }
 
 /* ── Vote ── */
 .vote-q {
   font-family: 'Cormorant Garamond', serif; font-style: italic;
-  font-size: clamp(0.85rem, 3vw, 1rem); color: var(--on-dim); text-align: center;
+  font-size: clamp(0.95rem, 3.2vw, 1.1rem); color: var(--on-dim); text-align: center;
 }
 
 .vote-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; width: 100%; }
