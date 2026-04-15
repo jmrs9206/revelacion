@@ -259,18 +259,8 @@ export default function App() {
     VotingService.getCounts().then(setCounts);
     const sub = VotingService.subscribeToChanges(setCounts);
     
-    // Intento automático (solo funciona en PC, en móvil requiere toque)
-    if (!bearDone && !started) {
-       // Listener global por si acaso
-       const unlockAudio = () => {
-         Howler.ctx?.resume();
-         setStarted(true);
-         document.removeEventListener('click', unlockAudio);
-         document.removeEventListener('touchstart', unlockAudio);
-       };
-       document.addEventListener('click', unlockAudio);
-       document.addEventListener('touchstart', unlockAudio);
-    }
+    // Ya no usamos useEffect dependiente de estado para reproducir, porque Safari iOS lo bloquea.
+    // La reproducción síncrona exacta ocurre en handleStart().
 
     return () => {
       sub.unsubscribe();
@@ -279,15 +269,18 @@ export default function App() {
     };
   }, []);
 
-  // Ambos audios se disparan inmediatamente al iniciar, como pidió el cliente
-  useEffect(() => {
-    if (started) {
-      musicRef.current?.play();
-      musicRef.current?.fade(0, 0.45, 3500);
-      revealRef.current?.play();
-      revealRef.current?.fade(0, 0.65, 2000);
-    }
-  }, [started]);
+  const handleStart = () => {
+    if (started) return;
+    
+    // Resume context AND play exactly on user interaction frame
+    Howler.ctx?.resume();
+    musicRef.current?.play();
+    musicRef.current?.fade(0, 0.45, 3500);
+    revealRef.current?.play();
+    revealRef.current?.fade(0, 0.65, 2000);
+    
+    setStarted(true);
+  };
 
   const handleVote = async (t: 'boy' | 'girl') => {
     if (justVotedNow) return;
@@ -318,10 +311,7 @@ export default function App() {
           >
             <motion.div 
               className="vintage-envelope"
-              onClick={() => {
-                Howler.ctx?.resume();
-                setStarted(true);
-              }}
+              onClick={handleStart}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               animate={{ y: [0, -6, 0] }}
@@ -333,15 +323,28 @@ export default function App() {
               <div className="env-seal">M</div>
               <p className="env-text">Abrir invitación</p>
             </motion.div>
-            <motion.div 
+            <motion.button 
               className="env-audio-hint"
+              onClick={handleStart}
               initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 0.8, y: 0 }}
-              transition={{ delay: 0.8, duration: 1 }}
+              animate={{ opacity: [0.8, 1, 0.8], y: 0, scale: [1, 1.05, 1] }}
+              transition={{ 
+                delay: 0.8, 
+                duration: 2,
+                repeat: Infinity
+              }}
+              style={{
+                background: 'rgba(255,255,255,0.15)',
+                border: '1px solid rgba(255,255,255,0.4)',
+                padding: '10px 18px',
+                borderRadius: '30px',
+                cursor: 'pointer',
+                backdropFilter: 'blur(4px)'
+              }}
             >
               <span className="env-icon">🔊</span>
-              <span>Por favor activa tu sonido</span>
-            </motion.div>
+              <span>Toca para activar el audio y entrar</span>
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
