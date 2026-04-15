@@ -279,16 +279,15 @@ export default function App() {
     };
   }, []);
 
-  // Both tracks start after bears land, but only if user 'started' the experience!
+  // Ambos audios se disparan inmediatamente al iniciar, como pidió el cliente
   useEffect(() => {
-    if (!bearDone) return;
     if (started) {
       musicRef.current?.play();
       musicRef.current?.fade(0, 0.45, 3500);
       revealRef.current?.play();
       revealRef.current?.fade(0, 0.65, 2000);
     }
-  }, [bearDone, started]);
+  }, [started]);
 
   const handleVote = async (t: 'boy' | 'girl') => {
     if (justVotedNow) return;
@@ -331,8 +330,17 @@ export default function App() {
               <div className="env-back" />
               <div className="env-front" />
               <div className="env-flap" />
-              <div className="env-seal">P</div>
+              <div className="env-seal">M</div>
               <p className="env-text">Abrir invitación</p>
+            </motion.div>
+            <motion.div 
+              className="env-audio-hint"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 0.8, y: 0 }}
+              transition={{ delay: 0.8, duration: 1 }}
+            >
+              <span className="env-icon">🔊</span>
+              <span>Por favor activa tu sonido</span>
             </motion.div>
           </motion.div>
         )}

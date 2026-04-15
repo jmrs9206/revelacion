@@ -113,6 +113,18 @@ html, body { height: 100%; width: 100%; overflow: hidden; font-family: 'Outfit',
   text-shadow: 0 1px 4px rgba(255,255,255,0.8);
 }
 
+.env-audio-hint {
+  margin-top: 65px;
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.75rem; letter-spacing: 0.1em;
+  color: var(--on-dim); text-transform: uppercase;
+  font-weight: 500;
+  background: rgba(255,255,255,0.4);
+  padding: 0.5rem 1rem; border-radius: 99px;
+  border: 1px solid rgba(197,160,89,0.3);
+}
+.env-icon { font-size: 0.9rem; }
+
 /* ══ BEARS STAGE ════════════════════════════════════════ */
 .bears-stage {
   height: clamp(140px, 24dvh, 210px);
