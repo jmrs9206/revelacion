@@ -245,19 +245,33 @@ export default function App() {
 
   useEffect(() => {
     musicRef.current = new Howl({
-      src: ['/audio/music.mp3'],
+      src: [import.meta.env.BASE_URL + 'audio/music.mp3'],
       loop: true,
       volume: 0,
       html5: true, // Use HTML5 audio to prevent waiting for big files
     });
     revealRef.current = new Howl({
-      src: ['/audio/reveal-track.mp3'],
+      src: [import.meta.env.BASE_URL + 'audio/reveal-track.mp3'],
       loop: false,
       volume: 0,
       html5: true,
     });
     VotingService.getCounts().then(setCounts);
     const sub = VotingService.subscribeToChanges(setCounts);
+    
+    // Intento automático (solo funciona en PC, en móvil requiere toque)
+    if (!bearDone && !started) {
+       // Listener global por si acaso
+       const unlockAudio = () => {
+         Howler.ctx?.resume();
+         setStarted(true);
+         document.removeEventListener('click', unlockAudio);
+         document.removeEventListener('touchstart', unlockAudio);
+       };
+       document.addEventListener('click', unlockAudio);
+       document.addEventListener('touchstart', unlockAudio);
+    }
+
     return () => {
       sub.unsubscribe();
       musicRef.current?.stop();
@@ -267,11 +281,13 @@ export default function App() {
 
   // Both tracks start after bears land, but only if user 'started' the experience!
   useEffect(() => {
-    if (!bearDone || !started) return;
-    musicRef.current?.play();
-    musicRef.current?.fade(0, 0.45, 3500);
-    revealRef.current?.play();
-    revealRef.current?.fade(0, 0.65, 2000);
+    if (!bearDone) return;
+    if (started) {
+      musicRef.current?.play();
+      musicRef.current?.fade(0, 0.45, 3500);
+      revealRef.current?.play();
+      revealRef.current?.fade(0, 0.65, 2000);
+    }
   }, [bearDone, started]);
 
   const handleVote = async (t: 'boy' | 'girl') => {
@@ -294,34 +310,12 @@ export default function App() {
 
   return (
     <div className="app-root">
-      <AnimatePresence>
-        {!started && (
-          <motion.div 
-            className="start-overlay" 
-            exit={{ opacity: 0 }} 
-            transition={{ duration: 1 }}
-            onClick={() => {
-              // We trigger a silent play here to unlock audio context on iOS/Android
-              Howler.ctx?.resume();
-              setStarted(true);
-            }}
-          >
-            <motion.p
-              animate={{ opacity: [0.4, 1, 0.4] }}
-              transition={{ repeat: Infinity, duration: 2.5, ease: "easeInOut" }}
-            >
-              Toca para abrir la invitación
-            </motion.p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Atmospheric blobs */}
       <div className="bg-blob bg-blob-blue" />
       <div className="bg-blob bg-blob-pink" />
 
       <AnimatePresence>
-        {started && phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
+        {phase === 'clouds' && <CloudIntro key="clouds" onDone={() => setPhase('revealed')} />}
       </AnimatePresence>
 
       {/* Bears stage */}
